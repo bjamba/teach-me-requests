@@ -1,0 +1,87 @@
+{
+  "version": "1.0",
+  "topic": "Canadian Investing — Long-Term & Active",
+  "learner": {
+    "age": 25,
+    "country": "Canada",
+    "learning_style": ["visual", "interactive", "theory-driven", "structured", "note-taker"],
+    "comfort_level": "non-technical (uses brokerage apps, no investing background)",
+    "goal": "Long-term retirement portfolio + small active-trading bucket. Maximize bang-for-buck via diversification and tax-sheltered Canadian accounts.",
+    "timeframe": "Set-and-forget primarily; lifelong.",
+    "preferred_tone": "Blunt, direct, layman analogies, bite-sized chunks, lots of Step 1/Step 2 structure",
+    "favorite_format": "charts, sliders, mock simulators, intrinsic-feature explanations",
+    "existing_investments": "Some personal investing + employer RRSP match",
+    "home_buying": "Yes, planning — FHSA relevant",
+    "active_trading_interest": "Some appetite for individual stocks (e.g. MBI, ASTI) but not the focus"
+  },
+  "modules": [
+    {
+      "id": "module-01",
+      "title": "Foundations — How the Market Actually Works",
+      "status": "not_started",
+      "lessons": [
+        { "id": "m1-l1", "title": "What a Stock Actually Is", "file": "module-01-foundations/lesson-01-what-is-a-stock.html", "status": "not_started" },
+        { "id": "m1-l2", "title": "The Asset-Class Menu", "file": "module-01-foundations/lesson-02-asset-classes.html", "status": "not_started" },
+        { "id": "m1-l3", "title": "Risk and Return — The Iron Law", "file": "module-01-foundations/lesson-03-risk-return.html", "status": "not_started" }
+      ]
+    },
+    {
+      "id": "module-02",
+      "title": "Canadian Accounts — TFSA, RRSP, FHSA",
+      "status": "not_started",
+      "lessons": [
+        { "id": "m2-l1", "title": "TFSA — The Magic Bucket", "file": "module-02-accounts/lesson-01-tfsa.html", "status": "not_started" },
+        { "id": "m2-l2", "title": "RRSP — The Tax-Deferred Bucket", "file": "module-02-accounts/lesson-02-rrsp.html", "status": "not_started" },
+        { "id": "m2-l3", "title": "FHSA + Order of Operations", "file": "module-02-accounts/lesson-03-fhsa-order.html", "status": "not_started" }
+      ]
+    },
+    {
+      "id": "module-03",
+      "title": "Building Your Portfolio",
+      "status": "not_started",
+      "lessons": [
+        { "id": "m3-l1", "title": "Diversification — The Only Free Lunch", "file": "module-03-portfolio/lesson-01-diversification.html", "status": "not_started" },
+        { "id": "m3-l2", "title": "Asset Allocation — Long-Term vs Active", "file": "module-03-portfolio/lesson-02-allocation.html", "status": "not_started" },
+        { "id": "m3-l3", "title": "Index ETFs — The Canadian One-Fund Solutions", "file": "module-03-portfolio/lesson-03-index-etfs.html", "status": "not_started" }
+      ]
+    },
+    {
+      "id": "module-04",
+      "title": "Reading the Market",
+      "status": "not_started",
+      "lessons": [
+        { "id": "m4-l1", "title": "Reading a Stock Chart", "file": "module-04-reading-market/lesson-01-charts.html", "status": "not_started" },
+        { "id": "m4-l2", "title": "Fundamental Valuation — P/E, MER, Yield", "file": "module-04-reading-market/lesson-02-valuation.html", "status": "not_started" },
+        { "id": "m4-l3", "title": "Trends, Patterns, and Why Prediction is Hard", "file": "module-04-reading-market/lesson-03-trends.html", "status": "not_started" }
+      ]
+    },
+    {
+      "id": "module-05",
+      "title": "Behavior, Tax & Active Trading",
+      "status": "not_started",
+      "lessons": [
+        { "id": "m5-l1", "title": "DCA, Rebalancing, Set-and-Forget", "file": "module-05-behavior-tax/lesson-01-dca.html", "status": "not_started" },
+        { "id": "m5-l2", "title": "Pitfalls + When to Cut Losses", "file": "module-05-behavior-tax/lesson-02-pitfalls.html", "status": "not_started" },
+        { "id": "m5-l3", "title": "Tax Efficiency in Canada", "file": "module-05-behavior-tax/lesson-03-tax.html", "status": "not_started" }
+      ]
+    }
+  ],
+  "tools": [
+    { "id": "compound", "title": "Compound Growth Calculator", "file": "tools/compound-calculator.html" },
+    { "id": "simulator", "title": "Mock Portfolio Simulator", "file": "tools/mock-portfolio-simulator.html" },
+    { "id": "tfsa-rrsp", "title": "TFSA vs RRSP Optimizer", "file": "module-02-accounts/exercises/tfsa-vs-rrsp-optimizer.html" },
+    { "id": "strategy", "title": "Strategy Slider — Long-Term vs Active", "file": "module-03-portfolio/exercises/strategy-slider.html" },
+    { "id": "position", "title": "Position Sizer", "file": "module-05-behavior-tax/exercises/position-sizer.html" },
+    { "id": "flashcards", "title": "Term Flashcards", "file": "tools/flashcards.html" },
+    { "id": "glossary", "title": "Glossary", "file": "tools/glossary.html" }
+  ],
+  "progress": {
+    "started_at": "2026-04-26",
+    "last_session": "2026-04-26",
+    "modules_completed": 0,
+    "modules_total": 5,
+    "current_module": "module-01",
+    "current_lesson": "m1-l1",
+    "total_sessions": 1
+  }
+}

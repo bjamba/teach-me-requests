@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flashcards</title>
+<link rel="stylesheet" href="../assets/styles.css">
+<style>
+  .card-deck {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 50px 30px;
+    margin: 24px 0;
+    text-align: center;
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.2s;
+  }
+  .card-deck:hover { transform: translateY(-2px); border-color: var(--accent-2); }
+  .card-term {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .card-def {
+    color: var(--text-dim);
+    font-size: 1.1rem;
+    line-height: 1.6;
+  }
+  .card-hint {
+    font-size: 0.82rem;
+    color: var(--text-mute);
+    margin-top: 14px;
+  }
+  .card-controls {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 20px;
+  }
+  .progress-text {
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    margin-top: 12px;
+  }
+</style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <a href="../dashboard.html">🏠 Dashboard</a>
+  <span class="nav-sep">›</span>
+  <span class="nav-current">Flashcards</span>
+</nav>
+
+<h1>🃏 Term Flashcards</h1>
+<p>Tap card to flip. Mark "Got it" to remove from deck, "Again" to keep practicing. Progress saves to your browser.</p>
+
+<div class="card-deck" id="card" onclick="flip()">
+  <div id="card-front" class="card-term">—</div>
+  <div id="card-back" class="card-def" style="display:none;">—</div>
+  <div class="card-hint">Click to flip</div>
+</div>
+
+<div class="card-controls">
+  <button class="ghost" onclick="markAgain()">↻ Again</button>
+  <button onclick="markGot()">✓ Got it</button>
+  <button class="ghost" onclick="resetDeck()">🔄 Reset deck</button>
+</div>
+
+<div class="progress-text">
+  Card <span id="cur-num">1</span> of <span id="total-num">—</span> · <span id="mastered">0</span> mastered
+</div>
+
+<div class="lesson-foot">
+  <a href="mock-portfolio-simulator.html" class="prev">
+    <div class="label">← Tool</div>
+    <div>Mock Simulator</div>
+  </a>
+  <a href="glossary.html" class="next">
+    <div class="label">Tool →</div>
+    <div>Full Glossary</div>
+  </a>
+</div>
+
+<script>
+const CARDS = [
+  { t: "TFSA", d: "Tax-Free Savings Account. A wrapper that shelters investment growth, dividends, and withdrawals from all Canadian tax. Annual room ~$7,000 (2026)." },
+  { t: "RRSP", d: "Registered Retirement Savings Plan. Contributions are tax-deductible now; withdrawals in retirement are taxed as income. Best for high-bracket years." },
+  { t: "FHSA", d: "First Home Savings Account. Combines RRSP-style deduction with TFSA-style tax-free withdrawal — but only for a first home. $8,000/yr, $40,000 lifetime." },
+  { t: "MER", d: "Management Expense Ratio. The annual % a fund deducts from your returns. Index ETFs: 0.05–0.25%. Mutual funds: 1.5–2.5%. Subtract from quoted returns." },
+  { t: "ETF", d: "Exchange-Traded Fund. A basket of stocks (or bonds) that trades like a single stock. Provides instant diversification at low cost." },
+  { t: "Index Fund", d: "A fund that mechanically tracks a market index (e.g., S&P 500) instead of trying to pick winners. Cheap and beats most active managers over time." },
+  { t: "P/E Ratio", d: "Price-to-Earnings = stock price ÷ earnings per share. How many years of profit are needed to recoup the price. <10 cheap, 10–20 normal, 30+ premium." },
+  { t: "Dividend Yield", d: "Annual dividend per share ÷ stock price, as a %. 1–3% modest, 3–5% solid, 8%+ usually a yield trap." },
+  { t: "Diversification", d: "Spreading investments across companies, sectors, and countries to reduce risk without reducing expected return. The only free lunch in finance." },
+  { t: "Asset Allocation", d: "How you split your portfolio across stocks, bonds, cash, and other classes. ~90% of long-term outcome is determined by allocation, not stock picks." },
+  { t: "DCA", d: "Dollar-Cost Averaging. Investing a fixed amount on a schedule, regardless of price. Removes timing decisions and emotional swings." },
+  { t: "Rebalancing", d: "Periodically restoring your target allocation by trimming over-weighted assets and topping up under-weighted ones. Often once a year, or when drift > 5%." },
+  { t: "Capital Gain", d: "Profit from selling an investment for more than you paid. In Canada, only 50% of the gain is taxable in a non-registered account." },
+  { t: "Compound Growth", d: "Earning returns on your previous returns. The reason starting early matters more than contributing more. Turns small contributions into big numbers over decades." },
+  { t: "Volatility", d: "How much an investment's price swings around its average. High volatility ≠ permanent loss — most volatility is noise that washes out over decades." },
+  { t: "Stop-Loss", d: "A pre-set price below your entry where you'll automatically sell to cap losses. Common: 15–25% below entry. Used for active stock positions." },
+  { t: "Position Sizing", d: "Deciding how much to put into a single trade. Pro rule: never risk more than 1–2% of total portfolio on a single position's worst-case loss." },
+  { t: "Yield Trap", d: "When a stock's dividend yield looks attractive only because the stock has crashed and the dividend is about to be cut. High yield is a warning, not a feature." },
+  { t: "VEQT / XEQT", d: "All-in-one global equity ETFs from Vanguard / iShares. ~9,000 holdings, ~25% Canada / ~45% US / ~30% intl. Self-rebalancing. The default for young Canadian investors." },
+  { t: "Hedged ETF", d: "An ETF that strips out CAD/USD currency moves. Costs ~0.10% extra. Usually unnecessary for long-term investors — currency washes out over time." },
+  { t: "Loss Aversion", d: "Behavioral bias: losing $100 hurts ~2x more than winning $100 feels good. Causes investors to sell at crashes and lock in losses." },
+  { t: "Recency Bias", d: "Behavioral bias: assuming recent trends will continue. Causes buying after rallies (high) and selling after drops (low)." },
+  { t: "Sunk Cost Fallacy", d: "Holding a losing investment just because you've already lost money. The right question: 'Would I buy this today?' If no, sell — entry price is irrelevant." },
+  { t: "Beta", d: "How much a stock moves vs the overall market. Beta 1.0 = matches market; 1.5 = 50% more volatile; 0.5 = half as volatile." },
+  { t: "Asset Location", d: "Putting different investment types in the optimal account: US dividends in RRSP, Canadian dividends in non-reg/TFSA, growth in TFSA. Saves 0.2–0.5%/yr." },
+  { t: "Market Cap", d: "Share price × total shares = company's total market value. Large-cap >$10B (stable), small-cap <$2B (volatile, growth potential), penny <$250M (speculative)." }
+];
+
+let deck = [];
+let mastered = [];
+let idx = 0;
+let isFlipped = false;
+
+function loadDeck() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('cinv_flashcards') || '{}');
+    if (saved.mastered) mastered = saved.mastered;
+  } catch(e) {}
+  deck = CARDS.filter(c => !mastered.includes(c.t)).sort(() => Math.random() - 0.5);
+  if (deck.length === 0) { mastered = []; deck = [...CARDS].sort(() => Math.random() - 0.5); save(); }
+  idx = 0;
+  show();
+}
+
+function save() {
+  localStorage.setItem('cinv_flashcards', JSON.stringify({ mastered }));
+  document.getElementById('mastered').textContent = mastered.length;
+}
+
+function show() {
+  if (deck.length === 0) {
+    document.getElementById('card-front').textContent = '🎉 All mastered!';
+    document.getElementById('card-back').textContent = 'Click "Reset deck" to start over.';
+    return;
+  }
+  isFlipped = false;
+  document.getElementById('card-front').textContent = deck[idx].t;
+  document.getElementById('card-back').textContent = deck[idx].d;
+  document.getElementById('card-front').style.display = 'block';
+  document.getElementById('card-back').style.display = 'none';
+  document.getElementById('cur-num').textContent = idx + 1;
+  document.getElementById('total-num').textContent = deck.length;
+}
+
+function flip() {
+  isFlipped = !isFlipped;
+  document.getElementById('card-front').style.display = isFlipped ? 'none' : 'block';
+  document.getElementById('card-back').style.display = isFlipped ? 'block' : 'none';
+}
+
+function markGot() {
+  if (deck.length === 0) return;
+  const t = deck[idx].t;
+  if (!mastered.includes(t)) mastered.push(t);
+  deck.splice(idx, 1);
+  if (idx >= deck.length) idx = 0;
+  save();
+  show();
+}
+
+function markAgain() {
+  if (deck.length === 0) return;
+  idx = (idx + 1) % deck.length;
+  show();
+}
+
+function resetDeck() {
+  mastered = [];
+  save();
+  loadDeck();
+}
+
+loadDeck();
+save();
+</script>
+</body>
+</html>

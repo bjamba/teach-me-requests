@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard · Canadian Investing</title>
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  .hero {
+    background: linear-gradient(135deg, #1f2a38 0%, #15202d 100%);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 32px 28px;
+    margin: 18px 0 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: "🍁";
+    position: absolute;
+    right: -6px;
+    bottom: -10px;
+    font-size: 100px;
+    opacity: 0.07;
+  }
+  .hero h1 { font-size: 1.9rem; margin-top: 0; }
+  .hero p { color: var(--text-dim); max-width: 600px; }
+  .hero-stats { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 18px; }
+
+  .module-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 20px 24px;
+    margin: 14px 0;
+    transition: border-color 0.15s;
+  }
+  .module-card:hover { border-color: var(--accent-2); }
+  .module-card h3 { margin-top: 0; }
+  .module-meta {
+    font-size: 0.82rem;
+    color: var(--text-mute);
+    margin-bottom: 10px;
+  }
+  .lesson-list { list-style: none; padding: 0; margin: 12px 0 0; }
+  .lesson-list li { margin: 6px 0; }
+  .lesson-list a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+  }
+  .lesson-list a:hover { border-color: var(--accent-2); text-decoration: none; }
+  .lesson-list .check {
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+  .tool-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); }
+  .tool-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    transition: all 0.15s;
+  }
+  .tool-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .tool-card a { color: var(--text); }
+  .tool-card .tool-icon { font-size: 1.6rem; margin-bottom: 6px; }
+  .timeline-box {
+    background: linear-gradient(135deg, rgba(74,222,128,0.08), rgba(96,165,250,0.06));
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin: 18px 0;
+    font-size: 0.94rem;
+  }
+</style>
+</head>
+<body class="wide">
+
+<div class="hero">
+  <h1>🍁 Canadian Investing — From Zero to Confident</h1>
+  <p>A no-fluff, theory-first walkthrough of how to invest in Canada. Built around your goals: long-term retirement first, with a small active-trading bucket on the side.</p>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-label">Overall Progress</div>
+      <div class="stat-value" id="progress-pct">0%</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Lessons Done</div>
+      <div class="stat-value" id="lessons-done">0/15</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Modules</div>
+      <div class="stat-value">5</div>
+    </div>
+  </div>
+  <div class="progress-bar" style="margin-top:16px;">
+    <div class="progress-bar-fill" id="progress-fill" style="width:0%"></div>
+  </div>
+</div>
+
+<div class="timeline-box">
+  <strong>📅 Timeline:</strong> ~30 min/lesson · Full curriculum: ~6 weeks at 2–3 lessons/week<br>
+  <strong>💰 Cost:</strong> Free — every tool runs in your browser. No account, no API keys.<br>
+  <strong>⚡ Hosting:</strong> Works locally (double-click) or pushed to GitHub Pages — see README for one-time setup.
+</div>
+
+<h2>📚 Modules</h2>
+<div id="modules-container"></div>
+
+<h2>🛠️ Tools & Simulators</h2>
+<p style="color:var(--text-dim);">Open these any time — they're not gated on lesson progress.</p>
+<div class="tool-grid">
+  <div class="tool-card"><div class="tool-icon">📈</div><a href="tools/compound-calculator.html"><strong>Compound Growth Calculator</strong><br><small style="color:var(--text-dim);">See what % of paycheck → retirement number</small></a></div>
+  <div class="tool-card"><div class="tool-icon">🧪</div><a href="tools/mock-portfolio-simulator.html"><strong>Mock Portfolio Simulator</strong><br><small style="color:var(--text-dim);">Allocate $10k, project 30 years</small></a></div>
+  <div class="tool-card"><div class="tool-icon">🎚️</div><a href="module-02-accounts/exercises/tfsa-vs-rrsp-optimizer.html"><strong>TFSA vs RRSP Optimizer</strong><br><small style="color:var(--text-dim);">Income slider tells you which to fill first</small></a></div>
+  <div class="tool-card"><div class="tool-icon">⚖️</div><a href="module-03-portfolio/exercises/strategy-slider.html"><strong>Strategy Slider</strong><br><small style="color:var(--text-dim);">Adjust long-term vs active money split</small></a></div>
+  <div class="tool-card"><div class="tool-icon">🎯</div><a href="module-05-behavior-tax/exercises/position-sizer.html"><strong>Position Sizer</strong><br><small style="color:var(--text-dim);">How much to risk on a single trade</small></a></div>
+  <div class="tool-card"><div class="tool-icon">🃏</div><a href="tools/flashcards.html"><strong>Flashcards</strong><br><small style="color:var(--text-dim);">Drill the vocab</small></a></div>
+  <div class="tool-card"><div class="tool-icon">📖</div><a href="tools/glossary.html"><strong>Glossary</strong><br><small style="color:var(--text-dim);">Plain-English term reference</small></a></div>
+</div>
+
+<h2>📝 Your Notes</h2>
+<p style="color:var(--text-dim);">Each lesson has a notes box that auto-saves to your browser. Open <a href="progress/journal.md">progress/journal.md</a> to take longer-form notes.</p>
+
+<p style="color:var(--text-mute); font-size:0.85rem; margin-top:40px; text-align:center;">
+  Built with the <code>teach-me</code> skill · <a href="credits.html">Credits & sources</a>
+</p>
+
+<script>
+const modules = [
+  { id: "module-01", title: "Foundations — How the Market Actually Works", icon: "🏛️", time: "~90 min",
+    lessons: [
+      { id: "m1-l1", title: "What a Stock Actually Is", file: "module-01-foundations/lesson-01-what-is-a-stock.html" },
+      { id: "m1-l2", title: "The Asset-Class Menu", file: "module-01-foundations/lesson-02-asset-classes.html" },
+      { id: "m1-l3", title: "Risk and Return — The Iron Law", file: "module-01-foundations/lesson-03-risk-return.html" }
+    ]},
+  { id: "module-02", title: "Canadian Accounts — TFSA, RRSP, FHSA", icon: "🇨🇦", time: "~90 min",
+    lessons: [
+      { id: "m2-l1", title: "TFSA — The Magic Bucket", file: "module-02-accounts/lesson-01-tfsa.html" },
+      { id: "m2-l2", title: "RRSP — The Tax-Deferred Bucket", file: "module-02-accounts/lesson-02-rrsp.html" },
+      { id: "m2-l3", title: "FHSA + Order of Operations", file: "module-02-accounts/lesson-03-fhsa-order.html" }
+    ]},
+  { id: "module-03", title: "Building Your Portfolio", icon: "🧱", time: "~100 min",
+    lessons: [
+      { id: "m3-l1", title: "Diversification — The Only Free Lunch", file: "module-03-portfolio/lesson-01-diversification.html" },
+      { id: "m3-l2", title: "Asset Allocation — Long-Term vs Active", file: "module-03-portfolio/lesson-02-allocation.html" },
+      { id: "m3-l3", title: "Index ETFs — The One-Fund Solutions", file: "module-03-portfolio/lesson-03-index-etfs.html" }
+    ]},
+  { id: "module-04", title: "Reading the Market", icon: "📊", time: "~90 min",
+    lessons: [
+      { id: "m4-l1", title: "Reading a Stock Chart", file: "module-04-reading-market/lesson-01-charts.html" },
+      { id: "m4-l2", title: "Fundamental Valuation", file: "module-04-reading-market/lesson-02-valuation.html" },
+      { id: "m4-l3", title: "Trends, Patterns, and Why Prediction is Hard", file: "module-04-reading-market/lesson-03-trends.html" }
+    ]},
+  { id: "module-05", title: "Behavior, Tax & Active Trading", icon: "🧠", time: "~100 min",
+    lessons: [
+      { id: "m5-l1", title: "DCA, Rebalancing, Set-and-Forget", file: "module-05-behavior-tax/lesson-01-dca.html" },
+      { id: "m5-l2", title: "Pitfalls + When to Cut Losses", file: "module-05-behavior-tax/lesson-02-pitfalls.html" },
+      { id: "m5-l3", title: "Tax Efficiency in Canada", file: "module-05-behavior-tax/lesson-03-tax.html" }
+    ]}
+];
+
+let progress = {};
+try { progress = JSON.parse(localStorage.getItem('cinv_progress') || '{}'); } catch(e){}
+
+const container = document.getElementById('modules-container');
+let totalLessons = 0, doneLessons = 0;
+
+modules.forEach((m, idx) => {
+  const card = document.createElement('div');
+  card.className = 'module-card';
+  let modDone = 0;
+  let lessonsHtml = m.lessons.map(l => {
+    totalLessons++;
+    const done = progress[l.id] && progress[l.id].completed;
+    if (done) { doneLessons++; modDone++; }
+    return `<li><a href="${l.file}">
+      <span>📖 ${l.title}</span>
+      <span class="check">${done ? '✓ done' : ''}</span>
+    </a></li>`;
+  }).join('');
+  card.innerHTML = `
+    <h3>${m.icon} Module ${idx+1}: ${m.title}</h3>
+    <div class="module-meta">${m.time} · ${modDone}/${m.lessons.length} lessons complete</div>
+    <div class="progress-bar"><div class="progress-bar-fill" style="width:${(modDone/m.lessons.length)*100}%"></div></div>
+    <ul class="lesson-list">${lessonsHtml}</ul>
+  `;
+  container.appendChild(card);
+});
+
+const pct = totalLessons ? Math.round((doneLessons/totalLessons)*100) : 0;
+document.getElementById('progress-pct').textContent = pct + '%';
+document.getElementById('lessons-done').textContent = doneLessons + '/' + totalLessons;
+document.getElementById('progress-fill').style.width = pct + '%';
+</script>
+</body>
+</html>

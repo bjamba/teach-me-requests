@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Risk & Return — the Iron Law · M1L3</title>
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <a href="../dashboard.html">🏠 Dashboard</a>
+  <span class="nav-sep">›</span>
+  <a href="../dashboard.html">Module 1</a>
+  <span class="nav-sep">›</span>
+  <span class="nav-current">Lesson 3: Risk & Return</span>
+</nav>
+
+<h1>Risk and Return — The Iron Law</h1>
+<div class="lesson-meta"><span>⏱ ~25 min</span><span>📚 Foundations</span><span>📊 With chart</span></div>
+
+<div class="callout danger">
+  <span class="callout-label">The Iron Law</span>
+  <strong>Higher expected return = higher risk. Always. No exceptions.</strong> Anyone selling you "high return, low risk" is either lying, ignorant, or has missed the risk hidden in their own pitch.
+</div>
+
+<p>This is the single most important concept in investing. Internalize it now — it will save you thousands of dollars across your lifetime.</p>
+
+<div class="step">
+  <span class="step-num">STEP 1</span>
+  <h3>The Spectrum, Visualized</h3>
+  <p>Let's plot every common investment on the same chart — risk (horizontal) vs typical long-term return (vertical).</p>
+  <div class="card">
+    <canvas id="risk-return-chart" height="280"></canvas>
+  </div>
+  <p style="font-size:0.85rem; color:var(--text-dim);">The line goes up and to the right. Always. You don't get to be on the upper-left of this chart — that point is empty for a reason.</p>
+</div>
+
+<div class="step">
+  <span class="step-num">STEP 2</span>
+  <h3>What "Risk" Actually Means</h3>
+  <p>Risk is not just "I might lose money." It has two faces:</p>
+
+  <div class="grid cols-2">
+    <div class="card">
+      <h3>📉 Volatility</h3>
+      <p>How much the price swings around. The S&P 500 can move ±2% in a single day, ±20% in a single year. Bonds move much less.</p>
+      <p>This is the kind of risk you <em>feel</em> daily. It's also the kind that's mostly emotional — if you don't sell, you didn't lose.</p>
+    </div>
+    <div class="card">
+      <h3>💀 Permanent Loss</h3>
+      <p>The investment goes to zero and never comes back. Think Nortel (TSX, 2000s). Or buying Enron in 2001.</p>
+      <p>This is the risk that actually matters. Diversification (Module 3) is the antidote.</p>
+    </div>
+  </div>
+
+  <div class="analogy">
+    Volatility is the boat rocking on a stormy crossing. You feel sick, but you'll arrive. Permanent loss is the boat actually sinking. Diversification = many small boats instead of one big one. If one sinks, the trip continues.
+  </div>
+</div>
+
+<div class="step">
+  <span class="step-num">STEP 3</span>
+  <h3>The Time-Risk Trick</h3>
+  <p>Here's the magic: <strong>time converts volatility into return.</strong> The longer your horizon, the less the volatility matters and the more the average return wins.</p>
+
+  <table>
+    <tr><th>Holding period</th><th>Chance of losing money in S&P 500 (historical)</th></tr>
+    <tr><td>1 day</td><td>~46%</td></tr>
+    <tr><td>1 year</td><td>~26%</td></tr>
+    <tr><td>5 years</td><td>~11%</td></tr>
+    <tr><td>10 years</td><td>~5%</td></tr>
+    <tr><td>20+ years</td><td>~0%</td></tr>
+  </table>
+
+  <div class="callout">
+    <span class="callout-label">🎯 Your superpower at 25</span>
+    You have ~40 years until retirement. That's 4 of those 10-year windows. You can absorb wild equity volatility because you're not selling tomorrow — you're selling in 2065. This is why young investors are typically heavy in stocks: the time horizon literally lowers the risk.
+  </div>
+</div>
+
+<div class="step">
+  <span class="step-num">STEP 4</span>
+  <h3>The Free-Lunch Smell Test</h3>
+  <p>Anytime someone offers you an investment, run it through these questions:</p>
+  <ol>
+    <li>What's the claimed return?</li>
+    <li>If high, where exactly is the matching risk?</li>
+    <li>If they claim "low risk + high return" — what's hidden? (Lock-up period? Counterparty risk? Liquidity? Outright fraud?)</li>
+    <li>What's the fee, and how does the seller make money?</li>
+  </ol>
+  <div class="callout danger">
+    <span class="callout-label">🚨 Red flags</span>
+    "Guaranteed 12%/year." "Can't lose." "My friend made 10x in 3 months." "Get in early." "Limited time." Crypto pump groups, "alternative investments" sold by your bank's mutual fund advisor with 2.5% MERs, anything posted in a Telegram group. Walk away.
+  </div>
+</div>
+
+<div class="step">
+  <span class="step-num">STEP 5</span>
+  <h3>Inflation — The Hidden Tax on Cash</h3>
+  <p>One more subtle risk: <strong>holding too much cash is also risky</strong>. If inflation runs at 3% and your savings account pays 1%, you're losing 2% of purchasing power every year. Slowly. Quietly.</p>
+  <div class="analogy">
+    Cash is a melting ice cube. It looks the same on the counter, but it's getting smaller every minute. Investing isn't optional — it's the only way to grow ice cubes back faster than they melt.
+  </div>
+</div>
+
+<h2>🧠 Quick Check</h2>
+<div class="quiz" data-quiz>
+  <div class="quiz-q">A friend says he found a fund returning a guaranteed 9%/year with "almost no risk." What's the most likely truth?</div>
+  <div class="quiz-options">
+    <div class="quiz-option" data-correct="false">It's real, you should buy in</div>
+    <div class="quiz-option" data-correct="true">There's hidden risk — lock-ups, counterparty default, or it's a scam</div>
+    <div class="quiz-option" data-correct="false">The market just hasn't found this yet</div>
+    <div class="quiz-option" data-correct="false">It's the same as a regular GIC</div>
+  </div>
+  <div class="quiz-feedback"></div>
+</div>
+
+<div class="notes-widget" data-notes-key="m1-l3">
+  <h4>📝 Your Notes</h4>
+  <textarea placeholder="What surprised you? Any 'too good to be true' offers you've heard recently?"></textarea>
+  <div class="saved-indicator">Not saved yet</div>
+</div>
+
+<button data-mark-complete onclick="markLessonComplete('m1-l3')" style="margin-top:18px;">✓ Mark Lesson Complete</button>
+
+<div class="lesson-foot">
+  <a href="lesson-02-asset-classes.html" class="prev">
+    <div class="label">← Previous</div>
+    <div>The Asset-Class Menu</div>
+  </a>
+  <a href="../module-02-accounts/lesson-01-tfsa.html" class="next">
+    <div class="label">Next module →</div>
+    <div>TFSA — The Magic Bucket</div>
+  </a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="../assets/notes.js"></script>
+<script>
+const ctx = document.getElementById('risk-return-chart').getContext('2d');
+new Chart(ctx, {
+  type: 'scatter',
+  data: {
+    datasets: [{
+      label: 'Asset',
+      data: [
+        { x: 0.5, y: 0.5, label: 'HISA' },
+        { x: 1, y: 1.5, label: 'Cash GIC' },
+        { x: 2, y: 3, label: 'Gov Bond' },
+        { x: 3, y: 4.5, label: 'Corp Bond' },
+        { x: 5, y: 7, label: 'Bond ETF' },
+        { x: 6, y: 7.5, label: 'REIT' },
+        { x: 7, y: 8, label: 'All-Equity ETF (XEQT)' },
+        { x: 8, y: 9, label: 'Large-cap stock' },
+        { x: 9.5, y: 10, label: 'Mid-cap stock' },
+        { x: 10.5, y: 11, label: 'Small-cap' },
+        { x: 11.5, y: 8, label: 'Penny stock (avg)' }
+      ],
+      backgroundColor: '#4ade80',
+      pointRadius: 9,
+      pointHoverRadius: 12
+    }]
+  },
+  options: {
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        callbacks: { label: c => c.raw.label + ' — ~' + c.raw.y + '% return, risk ' + c.raw.x + '/12' }
+      }
+    },
+    scales: {
+      x: { title: { display: true, text: 'Risk →', color: '#9aa8b8' }, ticks: { color: '#9aa8b8' }, grid: { color: '#2a3849' }, min: 0, max: 13 },
+      y: { title: { display: true, text: 'Expected Annual Return (%)', color: '#9aa8b8' }, ticks: { color: '#9aa8b8' }, grid: { color: '#2a3849' }, min: 0, max: 14 }
+    }
+  }
+});
+document.querySelectorAll('[data-quiz]').forEach(q => {
+  const fb = q.querySelector('.quiz-feedback');
+  q.querySelectorAll('.quiz-option').forEach(opt => {
+    opt.addEventListener('click', () => {
+      const correct = opt.getAttribute('data-correct') === 'true';
+      q.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('correct','wrong'));
+      opt.classList.add(correct ? 'correct' : 'wrong');
+      fb.style.color = correct ? 'var(--accent)' : 'var(--danger)';
+      fb.textContent = correct ? '✓ Right. The Iron Law: high return = high risk. Always find the hidden risk.' : '✗ Apply the Iron Law.';
+    });
+  });
+});
+</script>
+</body>
+</html>

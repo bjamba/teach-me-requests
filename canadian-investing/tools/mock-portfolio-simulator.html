@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mock Portfolio Simulator</title>
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body class="wide">
+
+<nav class="site-nav">
+  <a href="../dashboard.html">🏠 Dashboard</a>
+  <span class="nav-sep">›</span>
+  <span class="nav-current">Mock Portfolio Simulator</span>
+</nav>
+
+<h1>🧪 Mock Portfolio Simulator</h1>
+<p>Allocate a hypothetical portfolio across asset classes. The simulator runs <strong>200 random possible futures</strong> based on each asset's expected return and volatility, and shows the range of outcomes. This is the "Monte Carlo" approach used by professional retirement planners.</p>
+
+<div class="grid cols-2">
+  <div class="slider-block">
+    <div class="slider-row"><strong>Starting amount</strong><span class="slider-value" id="start-val">$10,000</span></div>
+    <input type="range" id="start" min="1000" max="200000" step="1000" value="10000">
+  </div>
+  <div class="slider-block">
+    <div class="slider-row"><strong>Monthly contribution</strong><span class="slider-value" id="add-val">$500</span></div>
+    <input type="range" id="add" min="0" max="3000" step="50" value="500">
+  </div>
+</div>
+
+<div class="grid cols-2">
+  <div class="slider-block">
+    <div class="slider-row"><strong>Years to simulate</strong><span class="slider-value" id="yrs-val">30</span></div>
+    <input type="range" id="yrs" min="5" max="50" step="1" value="30">
+  </div>
+  <div class="slider-block">
+    <div class="slider-row"><strong># Monte Carlo paths</strong><span class="slider-value" id="paths-val">200</span></div>
+    <input type="range" id="paths" min="20" max="500" step="20" value="200">
+  </div>
+</div>
+
+<h2>🎚️ Asset Allocation</h2>
+<p>The 5 sliders below must add to 100%. The simulator auto-normalizes them.</p>
+<div class="card">
+  <div id="alloc-rows">
+    <!-- generated -->
+  </div>
+  <div style="margin-top: 14px; font-size: 0.95rem; color: var(--text-dim);">
+    Total (auto-normalized): <strong id="alloc-total">100%</strong> · Expected return: <strong id="exp-return" style="color: var(--accent);">—</strong> · Expected volatility: <strong id="exp-vol" style="color: var(--warn);">—</strong>
+  </div>
+</div>
+
+<div style="margin-top: 16px;">
+  <button onclick="runSim()">🎲 Run Simulation</button>
+  <button class="ghost" onclick="presetAggressive()">Preset: Aggressive (90/10)</button>
+  <button class="ghost" onclick="presetBalanced()">Preset: Balanced (60/40)</button>
+  <button class="ghost" onclick="presetConservative()">Preset: Conservative (30/70)</button>
+</div>
+
+<h2>Results</h2>
+<div class="grid cols-3">
+  <div class="stat">
+    <div class="stat-label">Median outcome</div>
+    <div class="stat-value green" id="median">—</div>
+  </div>
+  <div class="stat">
+    <div class="stat-label">10th percentile (bad luck)</div>
+    <div class="stat-value red" id="p10">—</div>
+  </div>
+  <div class="stat">
+    <div class="stat-label">90th percentile (good luck)</div>
+    <div class="stat-value" id="p90" style="color: var(--accent-2);">—</div>
+  </div>
+</div>
+
+<div class="card" style="margin-top: 18px;">
+  <canvas id="mc-chart" height="280"></canvas>
+</div>
+
+<div class="callout info" id="lesson-box" style="margin-top:24px;">
+  <span class="callout-label">📌 Reading this</span>
+  <div id="lesson-text" style="font-size:1.05rem; margin-top:6px;"></div>
+</div>
+
+<div class="lesson-foot">
+  <a href="compound-calculator.html" class="prev">
+    <div class="label">← Tool</div>
+    <div>Compound Calculator</div>
+  </a>
+  <a href="flashcards.html" class="next">
+    <div class="label">Tool →</div>
+    <div>Flashcards</div>
+  </a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const ASSETS = [
+  { id: 'us', name: '🇺🇸 US Equity (VFV)', mu: 0.09, sd: 0.16, color: '#60a5fa', default: 45 },
+  { id: 'ca', name: '🇨🇦 Canadian Equity (VCN)', mu: 0.075, sd: 0.15, color: '#e74c3c', default: 25 },
+  { id: 'intl', name: '🌍 International (XEF)', mu: 0.075, sd: 0.17, color: '#a78bfa', default: 15 },
+  { id: 'em', name: '📈 Emerging Markets (XEC)', mu: 0.085, sd: 0.22, color: '#fbbf24', default: 5 },
+  { id: 'bond', name: '📜 Bonds (ZAG)', mu: 0.035, sd: 0.05, color: '#4ade80', default: 10 }
+];
+
+const fmt = n => '$' + Math.round(n).toLocaleString();
+const el = id => document.getElementById(id);
+
+// Build allocation sliders
+const rowsContainer = el('alloc-rows');
+ASSETS.forEach(a => {
+  const row = document.createElement('div');
+  row.style.cssText = 'display:flex; align-items:center; gap:12px; margin: 8px 0;';
+  row.innerHTML = `
+    <div style="width: 220px; font-size:0.9rem;">${a.name}</div>
+    <input type="range" id="alloc-${a.id}" min="0" max="100" step="5" value="${a.default}" style="flex:1;">
+    <div style="width: 60px; text-align:right; font-family: var(--font-mono); color: ${a.color}; font-weight: 700;" id="alloc-${a.id}-val">${a.default}%</div>
+  `;
+  rowsContainer.appendChild(row);
+  document.getElementById(`alloc-${a.id}`).addEventListener('input', updateAllocStats);
+});
+
+function getAllocations() {
+  const raw = {};
+  let sum = 0;
+  ASSETS.forEach(a => {
+    raw[a.id] = +document.getElementById(`alloc-${a.id}`).value;
+    sum += raw[a.id];
+  });
+  if (sum === 0) sum = 1;
+  const norm = {};
+  ASSETS.forEach(a => norm[a.id] = raw[a.id] / sum);
+  return { raw, norm };
+}
+
+function updateAllocStats() {
+  const { raw, norm } = getAllocations();
+  let sum = 0; ASSETS.forEach(a => sum += raw[a.id]);
+  ASSETS.forEach(a => {
+    document.getElementById(`alloc-${a.id}-val`).textContent = raw[a.id] + '%';
+  });
+  el('alloc-total').textContent = sum + '%' + (sum !== 100 ? ' (normalized)' : '');
+
+  // Portfolio expected return = sum(weight × mu)
+  let mu = 0, varSum = 0;
+  ASSETS.forEach(a => {
+    mu += norm[a.id] * a.mu;
+    varSum += Math.pow(norm[a.id] * a.sd, 2); // simplification — assumes uncorrelated
+  });
+  el('exp-return').textContent = (mu*100).toFixed(2) + '%/yr';
+  el('exp-vol').textContent = (Math.sqrt(varSum)*100).toFixed(1) + '%';
+}
+
+['start','add','yrs','paths'].forEach(id => {
+  document.getElementById(id).addEventListener('input', () => {
+    el('start-val').textContent = fmt(+el('start').value);
+    el('add-val').textContent = fmt(+el('add').value);
+    el('yrs-val').textContent = el('yrs').value;
+    el('paths-val').textContent = el('paths').value;
+  });
+});
+
+// Box-Muller for normal sampling
+function randn() {
+  let u = 0, v = 0;
+  while (u === 0) u = Math.random();
+  while (v === 0) v = Math.random();
+  return Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
+}
+
+let chart = null;
+
+function runSim() {
+  const start = +el('start').value;
+  const add = +el('add').value;
+  const yrs = +el('yrs').value;
+  const N = +el('paths').value;
+  const { norm } = getAllocations();
+
+  let portMu = 0, portVar = 0;
+  ASSETS.forEach(a => {
+    portMu += norm[a.id] * a.mu;
+    portVar += Math.pow(norm[a.id] * a.sd, 2);
+  });
+  const portSd = Math.sqrt(portVar);
+
+  // Run N paths, store year-end values
+  const paths = [];
+  for (let p = 0; p < N; p++) {
+    let v = start;
+    const path = [v];
+    for (let y = 1; y <= yrs; y++) {
+      // Annual return = N(mu, sd)
+      const r = portMu + portSd * randn();
+      v = (v + add * 12) * (1 + r);
+      path.push(v);
+    }
+    paths.push(path);
+  }
+
+  // Compute percentiles year by year
+  const years = yrs + 1;
+  const p10 = [], p50 = [], p90 = [];
+  for (let y = 0; y < years; y++) {
+    const vals = paths.map(p => p[y]).sort((a,b)=>a-b);
+    p10.push(vals[Math.floor(vals.length * 0.1)]);
+    p50.push(vals[Math.floor(vals.length * 0.5)]);
+    p90.push(vals[Math.floor(vals.length * 0.9)]);
+  }
+
+  el('median').textContent = fmt(p50[years-1]);
+  el('p10').textContent = fmt(p10[years-1]);
+  el('p90').textContent = fmt(p90[years-1]);
+
+  const totalContrib = start + add * 12 * yrs;
+  el('lesson-text').innerHTML = `You'll contribute <strong>${fmt(totalContrib)}</strong> over ${yrs} years. The median outcome of ${N} simulated futures is <strong>${fmt(p50[years-1])}</strong>. In bad luck (10th percentile), you'd end with <strong>${fmt(p10[years-1])}</strong>; in good luck (90th), <strong>${fmt(p90[years-1])}</strong>. The spread between these is your <em>uncertainty</em> — bigger spreads mean bumpier rides and you should plan for the bottom outcome.`;
+
+  const labels = Array.from({length: years}, (_,i) => 'Y'+i);
+  const ds = [
+    { label: 'Median', data: p50, borderColor: '#4ade80', backgroundColor: 'rgba(74,222,128,0.18)', fill: '+1', tension: 0.25 },
+    { label: '90th', data: p90, borderColor: '#60a5fa', borderDash:[3,3], fill: false, tension: 0.25 },
+    { label: '10th', data: p10, borderColor: '#f87171', borderDash:[3,3], fill: '-2', backgroundColor: 'rgba(248,113,113,0.10)', tension: 0.25 }
+  ];
+
+  if (!chart) {
+    const ctx = document.getElementById('mc-chart').getContext('2d');
+    chart = new Chart(ctx, {
+      type: 'line',
+      data: { labels, datasets: ds },
+      options: {
+        plugins: { legend: { labels: { color: '#e6edf3' } } },
+        scales: {
+          x: { ticks: { color: '#9aa8b8' }, grid: { color: '#2a3849' } },
+          y: { ticks: { color: '#9aa8b8', callback: v => '$'+(v/1000).toFixed(0)+'k' }, grid: { color: '#2a3849' } }
+        }
+      }
+    });
+  } else {
+    chart.data.labels = labels;
+    chart.data.datasets = ds;
+    chart.update();
+  }
+}
+
+function setAlloc(map) {
+  Object.entries(map).forEach(([id, val]) => {
+    const sl = document.getElementById('alloc-' + id);
+    if (sl) sl.value = val;
+  });
+  updateAllocStats();
+}
+function presetAggressive(){ setAlloc({us:50, ca:25, intl:20, em:5, bond:0}); }
+function presetBalanced(){ setAlloc({us:35, ca:15, intl:10, em:0, bond:40}); }
+function presetConservative(){ setAlloc({us:15, ca:10, intl:5, em:0, bond:70}); }
+
+updateAllocStats();
+runSim();
+</script>
+</body>
+</html>

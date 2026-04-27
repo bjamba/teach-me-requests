@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diversification — The Only Free Lunch · M3L1</title>
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <a href="../dashboard.html">🏠 Dashboard</a>
+  <span class="nav-sep">›</span>
+  <a href="../dashboard.html">Module 3</a>
+  <span class="nav-sep">›</span>
+  <span class="nav-current">Lesson 1: Diversification</span>
+</nav>
+
+<h1>Diversification — The Only Free Lunch</h1>
+<div class="lesson-meta"><span>⏱ ~25 min</span><span>🧱 Portfolio</span><span>📊 Visual</span></div>
+
+<p>"Diversification is the only free lunch in finance" — Harry Markowitz, 1990 Nobel laureate. It's the only way to <strong>reduce risk without reducing expected return</strong>. Master this concept and most of the rest of investing falls into place.</p>
+
+<div class="step">
+  <span class="step-num">STEP 1</span>
+  <h3>The Problem It Solves</h3>
+  <p>If you put 100% of your savings into a single Canadian oil stock and oil crashes, you're devastated. If you put 100% into Apple and an iPhone scandal hits, same thing. Concentration = vulnerability.</p>
+
+  <div class="analogy">
+    Picture a fishing village. You can build one giant boat (concentrated) or twelve small boats (diversified). On any given day a freak storm sinks <em>some</em> boats — but in the diversified fleet, the rest still come in with fish. The single big boat? Total loss. Diversification doesn't prevent storms — it prevents storms from being game-over.
+  </div>
+</div>
+
+<div class="step">
+  <span class="step-num">STEP 2</span>
+  <h3>The Three Layers</h3>
+  <p>You diversify across <strong>three independent dimensions</strong>:</p>
+
+  <table>
+    <tr><th>Layer</th><th>Means…</th><th>Example</th></tr>
+    <tr><td>Across <strong>companies</strong></td><td>Don't bet on one stock</td><td>Hold 50+ companies, not 1</td></tr>
+    <tr><td>Across <strong>sectors</strong></td><td>Don't bet on one industry</td><td>Tech + banks + utilities + healthcare + energy</td></tr>
+    <tr><td>Across <strong>countries</strong></td><td>Don't bet on one economy</td><td>Canada + US + International + Emerging</td></tr>
+  </table>
+
+  <div class="callout warn">
+    <span class="callout-label">🇨🇦 Canadian-specific gotcha</span>
+    Canadian investors over-allocate to Canada. It's called <em>home bias</em>. Canada is only ~3% of the world stock market, and our market is heavily concentrated in banks and energy (~50%+ combined). If you only buy Canadian, you're undiversified <em>by sector</em> too. Most balanced portfolios put 20–30% in Canada and the rest globally.
+  </div>
+</div>
+
+<div class="step">
+  <span class="step-num">STEP 3</span>
+  <h3>How Many Stocks Is Enough?</h3>
+  <p>The math is well-studied. The reduction in risk you get from adding more stocks looks like this:</p>
+  <div class="card">
+    <canvas id="div-chart" height="220"></canvas>
+  </div>
+  <p>Diminishing returns kicks in fast. By 20–30 stocks you've eliminated most <em>company-specific</em> risk. That's why <strong>one ETF holding ~500 companies (like VFV) is already enormously diversified</strong> — and a global all-equity ETF (XEQT, ~9,000 holdings) is essentially the maximum.</p>
+</div>
+
+<div class="step">
+  <span class="step-num">STEP 4</span>
+  <h3>Correlation — The Subtle Layer</h3>
+  <p>Here's where it gets interesting. Two stocks can be in different companies, sectors, even countries — but if they all <em>move together</em>, they don't diversify each other.</p>
+
+  <p>Example: holding RBC, TD, BMO, and Scotiabank looks like 4 stocks. But Canadian banks are 90%+ correlated. When one drops 5%, the others usually drop 4–6%. You essentially own one bank-shaped position.</p>
+
+  <p>True diversification mixes things that move <em>differently</em>:</p>
+  <ul>
+    <li>Stocks (volatile, high return)</li>
+    <li>Bonds (often move opposite stocks during crashes)</li>
+    <li>International equities (don't always crash on the same day as Canadian)</li>
+    <li>Cash/HISA (totally stable)</li>
+  </ul>
+
+  <div class="analogy">
+    Diversification isn't "more boats." It's "more <em>different kinds</em> of boats". A fleet of identical canoes isn't diverse — they all sink in the same storm. A canoe + sailboat + steam ferry + raft handles different weather.
+  </div>
+</div>
+
+<div class="step">
+  <span class="step-num">STEP 5</span>
+  <h3>The Easy Win: One ETF Does It All</h3>
+  <p>You don't need to manually buy 50 stocks across 5 sectors and 4 countries to be diversified. Canadian ETF providers (Vanguard, BlackRock/iShares) have already done this for you.</p>
+
+  <p>Three flagship "asset allocation ETFs" (we'll detail in Lesson 3):</p>
+  <ul>
+    <li><strong>VEQT / XEQT</strong> — 100% global stocks, ~9,000 holdings, ~25% Canada / ~45% US / ~30% international</li>
+    <li><strong>VGRO / XGRO</strong> — 80/20 stocks/bonds version</li>
+    <li><strong>VBAL / XBAL</strong> — 60/40 stocks/bonds</li>
+  </ul>
+
+  <p>For someone 25 with a 40-year horizon, <strong>VEQT or XEQT alone is a complete, defensible portfolio</strong>. People with finance PhDs build "complex" portfolios that often underperform a single VEQT purchase. The simplicity isn't laziness — it's strategy.</p>
+</div>
+
+<h2>🧠 Quick Check</h2>
+<div class="quiz" data-quiz>
+  <div class="quiz-q">You hold RBC, TD, BMO, Scotiabank, and CIBC stock — five Canadian banks. Are you diversified?</div>
+  <div class="quiz-options">
+    <div class="quiz-option" data-correct="false">Yes, you have 5 different stocks</div>
+    <div class="quiz-option" data-correct="true">No — they're highly correlated. You essentially own one big "Canadian banking" position.</div>
+    <div class="quiz-option" data-correct="false">Yes, because banks are large-cap stable companies</div>
+    <div class="quiz-option" data-correct="false">Doesn't matter — banks always go up</div>
+  </div>
+  <div class="quiz-feedback"></div>
+</div>
+
+<div class="notes-widget" data-notes-key="m3-l1">
+  <h4>📝 Your Notes</h4>
+  <textarea placeholder="Are your existing investments diversified? By sector? By country?"></textarea>
+  <div class="saved-indicator">Not saved yet</div>
+</div>
+
+<button data-mark-complete onclick="markLessonComplete('m3-l1')" style="margin-top:18px;">✓ Mark Lesson Complete</button>
+
+<div class="lesson-foot">
+  <a href="../module-02-accounts/exercises/tfsa-vs-rrsp-optimizer.html" class="prev">
+    <div class="label">← Tool</div>
+    <div>TFSA vs RRSP Optimizer</div>
+  </a>
+  <a href="lesson-02-allocation.html" class="next">
+    <div class="label">Next →</div>
+    <div>Asset Allocation</div>
+  </a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="../assets/notes.js"></script>
+<script>
+const ctx = document.getElementById('div-chart').getContext('2d');
+const stocks = [1,2,3,5,8,12,16,20,30,50,100,500,5000];
+// Approximate portfolio risk (std dev) reduction with N stocks
+const risk = stocks.map(n => 15 + 35 * Math.exp(-n/8) + 12/Math.sqrt(n));
+new Chart(ctx, {
+  type: 'line',
+  data: {
+    labels: stocks.map(s => s.toString()),
+    datasets: [{ label: 'Portfolio risk (std dev %)', data: risk, borderColor: '#f87171', backgroundColor: 'rgba(248,113,113,0.15)', tension: 0.4, fill: true }]
+  },
+  options: {
+    plugins: { legend: { labels: { color:'#e6edf3' } } },
+    scales: {
+      x: { title: { display: true, text: '# of stocks held', color:'#9aa8b8' }, ticks: { color:'#9aa8b8' }, grid: { color:'#2a3849' } },
+      y: { title: { display: true, text: 'Portfolio risk (volatility %)', color:'#9aa8b8' }, ticks: { color:'#9aa8b8' }, grid: { color:'#2a3849' } }
+    }
+  }
+});
+document.querySelectorAll('[data-quiz]').forEach(q => {
+  const fb = q.querySelector('.quiz-feedback');
+  q.querySelectorAll('.quiz-option').forEach(opt => {
+    opt.addEventListener('click', () => {
+      const correct = opt.getAttribute('data-correct') === 'true';
+      q.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('correct','wrong'));
+      opt.classList.add(correct ? 'correct' : 'wrong');
+      fb.style.color = correct ? 'var(--accent)' : 'var(--danger)';
+      fb.textContent = correct ? '✓ Correlation matters more than count.' : '✗ Think about correlation.';
+    });
+  });
+});
+</script>
+</body>
+</html>

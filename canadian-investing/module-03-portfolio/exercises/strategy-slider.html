@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Strategy Slider · M3 Tool</title>
+<link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body class="wide">
+
+<nav class="site-nav">
+  <a href="../../dashboard.html">🏠 Dashboard</a>
+  <span class="nav-sep">›</span>
+  <a href="../../dashboard.html">Module 3</a>
+  <span class="nav-sep">›</span>
+  <span class="nav-current">Strategy Slider</span>
+</nav>
+
+<h1>🎚️ Strategy Slider — Long-Term vs Active</h1>
+<p>Watch all four strategies project simultaneously as you adjust the long-term/active split. The chart shows the <strong>median outcome</strong> for each strategy over your time horizon.</p>
+
+<div class="grid cols-2">
+  <div class="slider-block">
+    <div class="slider-row"><strong>% in Long-Term Bucket (ETFs)</strong><span class="slider-value" id="lt-val">90%</span></div>
+    <input type="range" id="lt-slider" min="50" max="100" step="5" value="90">
+    <div style="font-size:0.85rem; color:var(--text-dim);">Active bucket: <span id="ac-val">10%</span></div>
+  </div>
+  <div class="slider-block">
+    <div class="slider-row"><strong>Monthly investment</strong><span class="slider-value" id="month-val">$1,000</span></div>
+    <input type="range" id="month-slider" min="100" max="3000" step="50" value="1000">
+  </div>
+</div>
+
+<div class="grid cols-2">
+  <div class="slider-block">
+    <div class="slider-row"><strong>Years to invest</strong><span class="slider-value" id="years-val">40 yrs</span></div>
+    <input type="range" id="years-slider" min="5" max="50" step="1" value="40">
+  </div>
+  <div class="slider-block">
+    <div class="slider-row"><strong>Active bucket avg return assumption</strong><span class="slider-value" id="active-val">5%</span></div>
+    <input type="range" id="active-slider" min="-5" max="20" step="1" value="5">
+    <div style="font-size:0.85rem; color:var(--text-dim);">Honest baseline: most active investors average 3–7% (below index). Slide to reflect your confidence.</div>
+  </div>
+</div>
+
+<h2>Projected Final Value</h2>
+<div class="grid cols-3">
+  <div class="stat">
+    <div class="stat-label">All-In Long-Term (100% ETF)</div>
+    <div class="stat-value green" id="all-lt">—</div>
+  </div>
+  <div class="stat">
+    <div class="stat-label">Your Mix (slider)</div>
+    <div class="stat-value" id="mix-result" style="color: var(--accent-2);">—</div>
+  </div>
+  <div class="stat">
+    <div class="stat-label">All-In Active (worst-case)</div>
+    <div class="stat-value red" id="all-active">—</div>
+  </div>
+</div>
+
+<h2>📊 Growth Curves</h2>
+<div class="card">
+  <canvas id="strat-chart" height="240"></canvas>
+</div>
+
+<div class="callout info" id="lesson-callout" style="margin-top: 24px;">
+  <span class="callout-label">📌 Lesson</span>
+  <div id="lesson-text" style="font-size:1.05rem; margin-top: 6px;"></div>
+</div>
+
+<h3>Assumptions</h3>
+<ul style="color:var(--text-dim); font-size:0.92rem;">
+  <li>Long-term bucket assumed at <strong>7%</strong>/yr (long-run global equity average).</li>
+  <li>Active bucket return is the value you set on the slider. Default 5% reflects research showing most retail traders underperform indices.</li>
+  <li>Returns shown are nominal (before inflation). Subtract ~2–3%/yr to get "real" purchasing power.</li>
+  <li>Shows median outcome — actual paths vary widely, especially for the active bucket.</li>
+</ul>
+
+<div class="lesson-foot">
+  <a href="../lesson-03-index-etfs.html" class="prev">
+    <div class="label">← Back</div>
+    <div>Index ETFs</div>
+  </a>
+  <a href="../../module-04-reading-market/lesson-01-charts.html" class="next">
+    <div class="label">Next module →</div>
+    <div>Reading Charts</div>
+  </a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const LT_RETURN = 0.07;
+
+const els = {
+  lt: document.getElementById('lt-slider'),
+  month: document.getElementById('month-slider'),
+  years: document.getElementById('years-slider'),
+  active: document.getElementById('active-slider'),
+  ltVal: document.getElementById('lt-val'),
+  acVal: document.getElementById('ac-val'),
+  monthVal: document.getElementById('month-val'),
+  yearsVal: document.getElementById('years-val'),
+  activeVal: document.getElementById('active-val'),
+  allLt: document.getElementById('all-lt'),
+  mix: document.getElementById('mix-result'),
+  allActive: document.getElementById('all-active'),
+  lesson: document.getElementById('lesson-text')
+};
+
+const fmt = n => '$' + Math.round(n).toLocaleString();
+
+function projectMonthly(monthly, years, annualReturn) {
+  const r = annualReturn / 12;
+  const n = years * 12;
+  if (r === 0) return monthly * n;
+  return monthly * ((Math.pow(1 + r, n) - 1) / r);
+}
+
+let chart = null;
+
+function update() {
+  const ltPct = +els.lt.value;
+  const acPct = 100 - ltPct;
+  const monthly = +els.month.value;
+  const years = +els.years.value;
+  const acReturn = +els.active.value / 100;
+
+  els.ltVal.textContent = ltPct + '%';
+  els.acVal.textContent = acPct + '%';
+  els.monthVal.textContent = fmt(monthly);
+  els.yearsVal.textContent = years + ' yrs';
+  els.activeVal.textContent = (acReturn*100).toFixed(0) + '%';
+
+  const monthlyLt = monthly * ltPct/100;
+  const monthlyAc = monthly * acPct/100;
+
+  // Build year-by-year series
+  const labels = [];
+  const allLtSeries = [];
+  const mixSeries = [];
+  const allAcSeries = [];
+  for (let y = 1; y <= years; y++) {
+    labels.push('Y' + y);
+    allLtSeries.push(projectMonthly(monthly, y, LT_RETURN));
+    const mixLt = projectMonthly(monthlyLt, y, LT_RETURN);
+    const mixAc = projectMonthly(monthlyAc, y, acReturn);
+    mixSeries.push(mixLt + mixAc);
+    allAcSeries.push(projectMonthly(monthly, y, acReturn));
+  }
+
+  els.allLt.textContent = fmt(allLtSeries[allLtSeries.length-1]);
+  els.mix.textContent = fmt(mixSeries[mixSeries.length-1]);
+  els.allActive.textContent = fmt(allAcSeries[allAcSeries.length-1]);
+
+  // Lesson text
+  const allLtFinal = allLtSeries[allLtSeries.length-1];
+  const mixFinal = mixSeries[mixSeries.length-1];
+  const cost = allLtFinal - mixFinal;
+  if (acReturn >= LT_RETURN) {
+    els.lesson.innerHTML = `You set active return = <strong>${(acReturn*100).toFixed(0)}%</strong>, beating the long-term assumption. If you can <em>actually</em> sustain that for ${years} years, the active bucket adds ${fmt(-cost)}. <strong>Reality check:</strong> ~90% of pros can't. Set it to 4–6% to see a more realistic projection.`;
+  } else {
+    els.lesson.innerHTML = `Your mix gives up <strong>${fmt(cost)}</strong> over ${years} years vs. going 100% long-term — that's the cost of having a ${acPct}% active bucket at a ${(acReturn*100).toFixed(0)}% return. Whether that's worth it depends on what you get out of active investing (learning, fun, the 1% chance of a home run).`;
+  }
+
+  if (!chart) {
+    const ctx = document.getElementById('strat-chart').getContext('2d');
+    chart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels,
+        datasets: [
+          { label: '100% Long-Term', data: allLtSeries, borderColor: '#4ade80', backgroundColor: 'rgba(74,222,128,0.12)', tension: 0.3, fill: true },
+          { label: 'Your Mix', data: mixSeries, borderColor: '#60a5fa', backgroundColor: 'rgba(96,165,250,0.12)', tension: 0.3, fill: true },
+          { label: '100% Active', data: allAcSeries, borderColor: '#f87171', backgroundColor: 'rgba(248,113,113,0.12)', tension: 0.3, fill: true }
+        ]
+      },
+      options: {
+        plugins: { legend: { labels: { color: '#e6edf3' } } },
+        scales: {
+          x: { ticks: { color: '#9aa8b8' }, grid: { color: '#2a3849' } },
+          y: { ticks: { color: '#9aa8b8', callback: v => '$'+(v/1000).toFixed(0)+'k' }, grid: { color: '#2a3849' } }
+        }
+      }
+    });
+  } else {
+    chart.data.labels = labels;
+    chart.data.datasets[0].data = allLtSeries;
+    chart.data.datasets[1].data = mixSeries;
+    chart.data.datasets[2].data = allAcSeries;
+    chart.update();
+  }
+}
+
+['lt-slider','month-slider','years-slider','active-slider'].forEach(id => {
+  document.getElementById(id).addEventListener('input', update);
+});
+update();
+</script>
+</body>
+</html>

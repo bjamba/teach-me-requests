@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reading a Stock Chart · M4L1</title>
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <a href="../dashboard.html">🏠 Dashboard</a>
+  <span class="nav-sep">›</span>
+  <a href="../dashboard.html">Module 4</a>
+  <span class="nav-sep">›</span>
+  <span class="nav-current">Lesson 1: Reading a Stock Chart</span>
+</nav>
+
+<h1>📊 Reading a Stock Chart</h1>
+<div class="lesson-meta"><span>⏱ ~25 min</span><span>📈 Visual</span><span>🎯 Pattern recognition</span></div>
+
+<p>Charts look intimidating because they pack a lot of information into a small space. Once you know what each element means, a chart becomes a clean visual story.</p>
+
+<div class="step">
+  <span class="step-num">STEP 1</span>
+  <h3>The Two Main Chart Types</h3>
+  <div class="grid cols-2">
+    <div class="card">
+      <h3>📈 Line Chart</h3>
+      <p>One line connecting closing prices each day. Clean and simple. Good for long-term trends.</p>
+      <p style="color:var(--text-dim);">"Where has this stock been over 5 years?"</p>
+    </div>
+    <div class="card">
+      <h3>🕯️ Candlestick Chart</h3>
+      <p>Shows open, high, low, and close for each day in a single "candle." Better for active trading.</p>
+      <p style="color:var(--text-dim);">"What happened today and how violent was it?"</p>
+    </div>
+  </div>
+  <p>For long-term investing, line charts on yearly/monthly intervals are usually plenty. Candles matter more when you're trading shorter time frames.</p>
+</div>
+
+<div class="step">
+  <span class="step-num">STEP 2</span>
+  <h3>Anatomy of a Candlestick</h3>
+  <p>Each candle = one time period (day, hour, week — depends on chart setting).</p>
+  <div class="card">
+    <canvas id="candle-demo" height="220"></canvas>
+  </div>
+  <ul>
+    <li><strong>Body</strong> = open to close. Green = closed higher, red = closed lower.</li>
+    <li><strong>Wicks</strong> (the lines above/below) = high and low for the period.</li>
+    <li><strong>Long wicks</strong> = price tried to go somewhere but got rejected. Volatility signal.</li>
+  </ul>
+
+  <div class="analogy">
+    Imagine a soccer match score graph. The candle body is "where the score started and ended". The wicks are "the highest and lowest the score got during the game". A small green body with long wicks = wild back-and-forth that ended up barely changing.
+  </div>
+</div>
+
+<div class="step">
+  <span class="step-num">STEP 3</span>
+  <h3>Volume — The Underrated Metric</h3>
+  <p>Below most charts you'll see vertical bars — that's <strong>trading volume</strong>: how many shares changed hands that day. Volume is the "loudness" of a price move.</p>
+  <ul>
+    <li>Big price up + huge volume = strong conviction. Real buyers.</li>
+    <li>Big price up + low volume = thin move, likely to reverse.</li>
+    <li>Earnings days, news events = volume spikes (5–10x normal).</li>
+  </ul>
+</div>
+
+<div class="step">
+  <span class="step-num">STEP 4</span>
+  <h3>Time Frames Change Everything</h3>
+  <p>The exact same stock looks different at different zoom levels:</p>
+  <ul>
+    <li>5-min chart: looks like noise, panicked moves</li>
+    <li>Daily: trends emerge over weeks</li>
+    <li>Weekly: a clear multi-year story</li>
+    <li>Monthly (10+ years): the long-term reality</li>
+  </ul>
+  <div class="callout warn">
+    <span class="callout-label">⚠️ Time-frame trap</span>
+    Day traders fixate on minute-by-minute charts. Long-term investors look at weekly/monthly. <strong>Match the time frame to your strategy.</strong> Looking at a 5-min chart of XEQT for your retirement portfolio is pure anxiety with no useful information.
+  </div>
+</div>
+
+<div class="step">
+  <span class="step-num">STEP 5</span>
+  <h3>Three Things to Always Check</h3>
+  <p>When opening any new chart, train yourself to instinctively scan:</p>
+  <ol>
+    <li><strong>What time frame am I looking at?</strong> (Top of screen — 1D, 5D, 1M, 6M, 1Y, 5Y, MAX)</li>
+    <li><strong>What's the long-term direction?</strong> Zoom out to 5Y or MAX. Is it generally up, sideways, or down?</li>
+    <li><strong>How volatile is it?</strong> Are the candles tiny and orderly, or huge and chaotic?</li>
+  </ol>
+  <p>Those three observations alone tell you 80% of what you need before reading any news or analysis.</p>
+</div>
+
+<h2>🧠 Quick Check</h2>
+<div class="quiz" data-quiz>
+  <div class="quiz-q">A daily candlestick is red, has a tiny body, and very long wicks both above and below. What does this tell you?</div>
+  <div class="quiz-options">
+    <div class="quiz-option" data-correct="false">The stock is going to crash tomorrow</div>
+    <div class="quiz-option" data-correct="true">The day was wild — price ranged widely up and down — but ended close to where it opened. High volatility, no clear direction.</div>
+    <div class="quiz-option" data-correct="false">Volume was zero</div>
+    <div class="quiz-option" data-correct="false">The market was closed</div>
+  </div>
+  <div class="quiz-feedback"></div>
+</div>
+
+<div class="notes-widget" data-notes-key="m4-l1">
+  <h4>📝 Your Notes</h4>
+  <textarea placeholder="Pick a stock you own or are watching. Open its chart at 5Y view. Describe in your own words: trend, volatility, volume."></textarea>
+  <div class="saved-indicator">Not saved yet</div>
+</div>
+
+<button data-mark-complete onclick="markLessonComplete('m4-l1')" style="margin-top:18px;">✓ Mark Lesson Complete</button>
+
+<div class="lesson-foot">
+  <a href="../module-03-portfolio/exercises/strategy-slider.html" class="prev">
+    <div class="label">← Tool</div>
+    <div>Strategy Slider</div>
+  </a>
+  <a href="lesson-02-valuation.html" class="next">
+    <div class="label">Next →</div>
+    <div>Fundamental Valuation</div>
+  </a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="../assets/notes.js"></script>
+<script>
+// Simple candle viz — bar chart simulating candles
+const ctx = document.getElementById('candle-demo').getContext('2d');
+// Generate random-ish OHLC
+const days = ['Mon','Tue','Wed','Thu','Fri','Mon','Tue','Wed','Thu','Fri'];
+let price = 100;
+const data = days.map(() => {
+  const open = price;
+  const close = open + (Math.random()-0.45) * 4;
+  const high = Math.max(open, close) + Math.random() * 2;
+  const low = Math.min(open, close) - Math.random() * 2;
+  price = close;
+  return { open, close, high, low };
+});
+new Chart(ctx, {
+  type: 'bar',
+  data: {
+    labels: days,
+    datasets: [
+      {
+        label: 'High-Low',
+        data: data.map(d => [d.low, d.high]),
+        backgroundColor: '#9aa8b833',
+        borderColor: '#9aa8b8',
+        borderWidth: 1,
+        barThickness: 4
+      },
+      {
+        label: 'Open-Close (body)',
+        data: data.map(d => [d.open, d.close]),
+        backgroundColor: data.map(d => d.close >= d.open ? '#4ade80' : '#f87171'),
+        borderColor: data.map(d => d.close >= d.open ? '#22c55e' : '#dc2626'),
+        borderWidth: 1,
+        barThickness: 24
+      }
+    ]
+  },
+  options: {
+    plugins: { legend: { labels: { color: '#e6edf3' } } },
+    scales: {
+      x: { ticks: { color: '#9aa8b8' }, grid: { display: false } },
+      y: { ticks: { color: '#9aa8b8' }, grid: { color: '#2a3849' } }
+    }
+  }
+});
+document.querySelectorAll('[data-quiz]').forEach(q => {
+  const fb = q.querySelector('.quiz-feedback');
+  q.querySelectorAll('.quiz-option').forEach(opt => {
+    opt.addEventListener('click', () => {
+      const correct = opt.getAttribute('data-correct') === 'true';
+      q.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('correct','wrong'));
+      opt.classList.add(correct ? 'correct' : 'wrong');
+      fb.style.color = correct ? 'var(--accent)' : 'var(--danger)';
+      fb.textContent = correct ? '✓ A "doji" or "spinning top" candle = indecision day.' : '✗ Look at body vs wicks.';
+    });
+  });
+});
+</script>
+</body>
+</html>

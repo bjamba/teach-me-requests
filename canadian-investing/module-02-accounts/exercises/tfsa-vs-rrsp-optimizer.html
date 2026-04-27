@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TFSA vs RRSP Optimizer · M2 Tool</title>
+<link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body class="wide">
+
+<nav class="site-nav">
+  <a href="../../dashboard.html">🏠 Dashboard</a>
+  <span class="nav-sep">›</span>
+  <a href="../../dashboard.html">Module 2</a>
+  <span class="nav-sep">›</span>
+  <span class="nav-current">TFSA vs RRSP Optimizer</span>
+</nav>
+
+<h1>🎚️ TFSA vs RRSP Optimizer</h1>
+<p>Set your current income and your guess at retirement income. The tool will tell you, in dollars, which account wins for the same $5,000 contribution. <strong>Slide and watch the result update live.</strong></p>
+
+<div class="grid cols-2">
+  <div class="slider-block">
+    <div class="slider-row"><strong>Current income (Ontario, gross)</strong><span class="slider-value" id="cur-income-val">$70,000</span></div>
+    <input type="range" id="cur-income" min="30000" max="250000" step="2500" value="70000">
+    <div style="font-size:0.85rem;color:var(--text-dim);">Marginal tax bracket: <span id="cur-bracket">29.7%</span></div>
+  </div>
+  <div class="slider-block">
+    <div class="slider-row"><strong>Estimated retirement income</strong><span class="slider-value" id="ret-income-val">$50,000</span></div>
+    <input type="range" id="ret-income" min="20000" max="150000" step="2500" value="50000">
+    <div style="font-size:0.85rem;color:var(--text-dim);">Retirement marginal bracket: <span id="ret-bracket">20.0%</span></div>
+  </div>
+</div>
+
+<div class="grid cols-2">
+  <div class="slider-block">
+    <div class="slider-row"><strong>Annual contribution</strong><span class="slider-value" id="contrib-val">$5,000</span></div>
+    <input type="range" id="contrib" min="500" max="20000" step="500" value="5000">
+  </div>
+  <div class="slider-block">
+    <div class="slider-row"><strong>Years until retirement</strong><span class="slider-value" id="years-val">40 yrs</span></div>
+    <input type="range" id="years" min="5" max="50" step="1" value="40">
+  </div>
+</div>
+
+<h2>Result</h2>
+<div class="grid cols-2">
+  <div class="card" id="tfsa-card">
+    <h3>🟢 TFSA</h3>
+    <div class="stat" style="margin: 12px 0;">
+      <div class="stat-label">After-tax retirement value</div>
+      <div class="stat-value green" id="tfsa-result">—</div>
+    </div>
+    <p style="font-size:0.9rem;color:var(--text-dim);">You contribute with after-tax dollars. Growth and withdrawal are 100% tax-free.</p>
+  </div>
+  <div class="card" id="rrsp-card">
+    <h3>🔵 RRSP</h3>
+    <div class="stat" style="margin: 12px 0;">
+      <div class="stat-label">After-tax retirement value</div>
+      <div class="stat-value green" id="rrsp-result">—</div>
+    </div>
+    <p style="font-size:0.9rem;color:var(--text-dim);">You contribute pre-tax dollars (so the same $5k contribution gives you a tax refund now), but withdrawals are taxed as income.</p>
+  </div>
+</div>
+
+<div class="callout info" id="verdict-box" style="margin-top: 24px;">
+  <span class="callout-label">🎯 Verdict</span>
+  <div id="verdict" style="font-size:1.05rem; margin-top: 6px;"></div>
+</div>
+
+<h2>📊 Side-by-Side Growth</h2>
+<div class="card">
+  <canvas id="growth-chart" height="220"></canvas>
+</div>
+
+<h3>How this calculates</h3>
+<ul style="color:var(--text-dim); font-size:0.92rem;">
+  <li>Uses 2024 Ontario combined federal+provincial marginal rates as a stand-in. Actual rates differ slightly by province but the relative answer is the same.</li>
+  <li>Assumes 7% annual return (a standard long-run global equity assumption).</li>
+  <li>"Same contribution" means: TFSA gets $X of after-tax money. RRSP gets $X reinvested gross. The RRSP refund is invested in a non-registered account (where growth is taxed).</li>
+  <li>This is a teaching tool, not financial advice. Real situations have wrinkles (CPP, OAS clawback, pension splitting, etc.).</li>
+</ul>
+
+<div class="lesson-foot">
+  <a href="../lesson-03-fhsa-order.html" class="prev">
+    <div class="label">← Back</div>
+    <div>FHSA + Order of Operations</div>
+  </a>
+  <a href="../../module-03-portfolio/lesson-01-diversification.html" class="next">
+    <div class="label">Next module →</div>
+    <div>Diversification</div>
+  </a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+// 2024 Ontario combined marginal brackets (approximate)
+const BRACKETS = [
+  { upTo: 51446, rate: 0.2005 },
+  { upTo: 55867, rate: 0.2415 },
+  { upTo: 90599, rate: 0.2965 },
+  { upTo: 102894, rate: 0.3148 },
+  { upTo: 106732, rate: 0.3389 },
+  { upTo: 111733, rate: 0.3791 },
+  { upTo: 150000, rate: 0.4341 },
+  { upTo: 173205, rate: 0.4441 },
+  { upTo: 220000, rate: 0.4797 },
+  { upTo: 246752, rate: 0.5197 },
+  { upTo: Infinity, rate: 0.5353 }
+];
+function marginal(income) {
+  for (const b of BRACKETS) if (income <= b.upTo) return b.rate;
+  return 0.5353;
+}
+const RETURN = 0.07;
+
+const els = {
+  curIncome: document.getElementById('cur-income'),
+  retIncome: document.getElementById('ret-income'),
+  contrib: document.getElementById('contrib'),
+  years: document.getElementById('years'),
+  curIncomeVal: document.getElementById('cur-income-val'),
+  retIncomeVal: document.getElementById('ret-income-val'),
+  contribVal: document.getElementById('contrib-val'),
+  yearsVal: document.getElementById('years-val'),
+  curBracket: document.getElementById('cur-bracket'),
+  retBracket: document.getElementById('ret-bracket'),
+  tfsaResult: document.getElementById('tfsa-result'),
+  rrspResult: document.getElementById('rrsp-result'),
+  verdict: document.getElementById('verdict')
+};
+
+const fmt = n => '$' + Math.round(n).toLocaleString();
+
+let chart = null;
+
+function calc() {
+  const income = +els.curIncome.value;
+  const retIncome = +els.retIncome.value;
+  const contrib = +els.contrib.value;
+  const years = +els.years.value;
+  const mNow = marginal(income);
+  const mRet = marginal(retIncome);
+
+  els.curIncomeVal.textContent = fmt(income);
+  els.retIncomeVal.textContent = fmt(retIncome);
+  els.contribVal.textContent = fmt(contrib);
+  els.yearsVal.textContent = years + ' yrs';
+  els.curBracket.textContent = (mNow * 100).toFixed(1) + '%';
+  els.retBracket.textContent = (mRet * 100).toFixed(1) + '%';
+
+  // For each year, contribute "contrib" dollars
+  // TFSA: contrib of after-tax money, grows tax-free, withdraw tax-free.
+  // RRSP: contrib of after-tax money, but refund of contrib*mNow is invested in non-reg @ 7% growth taxed each year.
+  // For simplicity treat TFSA contribution = contrib, RRSP contribution = contrib (same out-of-pocket), refund = contrib * mNow goes to non-reg.
+  // RRSP final = (annuity at 7%) - tax(mRet) on the whole withdrawal (since contrib was pre-tax-equivalent? Common simplification: scale RRSP contribution UP by 1/(1-mNow) to use the refund inside RRSP)
+  // We'll use the cleaner version: same out-of-pocket. RRSP grosses up the contribution since the refund is there. RRSP_contrib_inside = contrib / (1 - mNow). At withdrawal, taxed at mRet.
+
+  const tfsaSeries = [];
+  const rrspSeries = [];
+  let tfsa = 0;
+  let rrsp = 0;
+  const rrspGross = contrib / (1 - mNow);
+  for (let i = 1; i <= years; i++) {
+    tfsa = (tfsa + contrib) * (1 + RETURN);
+    rrsp = (rrsp + rrspGross) * (1 + RETURN);
+    tfsaSeries.push(tfsa);
+    rrspSeries.push(rrsp * (1 - mRet)); // after-tax view of RRSP each year
+  }
+  const tfsaFinal = tfsa;
+  const rrspFinal = rrsp * (1 - mRet);
+
+  els.tfsaResult.textContent = fmt(tfsaFinal);
+  els.rrspResult.textContent = fmt(rrspFinal);
+
+  const diff = rrspFinal - tfsaFinal;
+  const pct = (diff / tfsaFinal * 100);
+  let verdict;
+  if (Math.abs(diff) < tfsaFinal * 0.02) {
+    verdict = `🟰 <strong>Roughly a tie.</strong> Within 2%. Pick either; or split contributions. TFSA wins on flexibility (you can withdraw any time without tax consequences).`;
+  } else if (diff > 0) {
+    verdict = `🔵 <strong>RRSP wins by ${fmt(diff)}</strong> (${pct.toFixed(1)}% more). Your current bracket (${(mNow*100).toFixed(1)}%) is high enough that the deferral pays off vs your retirement bracket (${(mRet*100).toFixed(1)}%).`;
+  } else {
+    verdict = `🟢 <strong>TFSA wins by ${fmt(-diff)}</strong> (${(-pct).toFixed(1)}% more). Your current bracket (${(mNow*100).toFixed(1)}%) isn't high enough relative to retirement (${(mRet*100).toFixed(1)}%) — the RRSP advantage is small or negative. Plus you get withdrawal flexibility.`;
+  }
+  els.verdict.innerHTML = verdict;
+
+  const labels = Array.from({length: years}, (_,i) => i+1);
+  if (!chart) {
+    const ctx = document.getElementById('growth-chart').getContext('2d');
+    chart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels,
+        datasets: [
+          { label: 'TFSA (after-tax value)', data: tfsaSeries, borderColor: '#4ade80', backgroundColor: 'rgba(74,222,128,0.15)', tension: 0.25, fill: true },
+          { label: 'RRSP (after-tax value)', data: rrspSeries, borderColor: '#60a5fa', backgroundColor: 'rgba(96,165,250,0.15)', tension: 0.25, fill: true }
+        ]
+      },
+      options: {
+        plugins: { legend: { labels: { color: '#e6edf3' } } },
+        scales: {
+          x: { title: { display: true, text: 'Year', color: '#9aa8b8' }, ticks: { color: '#9aa8b8' }, grid: { color: '#2a3849' } },
+          y: { title: { display: true, text: 'After-tax value ($)', color: '#9aa8b8' }, ticks: { color: '#9aa8b8', callback: v => '$'+(v/1000).toFixed(0)+'k' }, grid: { color: '#2a3849' } }
+        }
+      }
+    });
+  } else {
+    chart.data.labels = labels;
+    chart.data.datasets[0].data = tfsaSeries;
+    chart.data.datasets[1].data = rrspSeries;
+    chart.update();
+  }
+}
+
+['cur-income','ret-income','contrib','years'].forEach(id => {
+  document.getElementById(id).addEventListener('input', calc);
+});
+calc();
+</script>
+</body>
+</html>

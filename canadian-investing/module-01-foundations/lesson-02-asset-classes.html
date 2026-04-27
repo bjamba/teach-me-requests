@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Asset-Class Menu · M1L2</title>
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <a href="../dashboard.html">🏠 Dashboard</a>
+  <span class="nav-sep">›</span>
+  <a href="../dashboard.html">Module 1</a>
+  <span class="nav-sep">›</span>
+  <span class="nav-current">Lesson 2: The Asset-Class Menu</span>
+</nav>
+
+<h1>The Asset-Class Menu</h1>
+<div class="lesson-meta"><span>⏱ ~25 min</span><span>📚 Foundations</span><span>🍔 Menu walkthrough</span></div>
+
+<p>"Investing" is not one thing. It's a menu. Each item has a different flavor of <strong>risk, return, liquidity, and tax treatment</strong>. Before you allocate money, you need to know what you're choosing between.</p>
+
+<div class="analogy">
+  Think of it like a food court. Stocks are the spicy entrée — high risk, high reward. Bonds are the rice — boring, steady, fills you up. ETFs are the buffet plate — a little of everything in one trip. GICs are the bottled water — completely safe, totally bland.
+</div>
+
+<div class="step">
+  <span class="step-num">STEP 1</span>
+  <h3>The Six Things You'll Encounter</h3>
+
+  <table>
+    <tr><th>Asset</th><th>What it is</th><th>Risk</th><th>Typical Return*</th></tr>
+    <tr><td><strong>Stocks (Equities)</strong></td><td>Ownership in 1 company</td><td><span class="pill red">High</span></td><td>~7–10%/yr long-run, but bumpy</td></tr>
+    <tr><td><strong>ETFs</strong></td><td>A basket of stocks (or bonds) in one ticker</td><td><span class="pill blue">Low–Med</span></td><td>~7–9%/yr (broad equity ETF)</td></tr>
+    <tr><td><strong>Mutual Funds</strong></td><td>Same idea as ETF, older format, higher fees</td><td><span class="pill blue">Low–Med</span></td><td>~5–7%/yr (after fees)</td></tr>
+    <tr><td><strong>Bonds</strong></td><td>You loan money to gov/corp, they pay interest</td><td><span class="pill green">Low</span></td><td>~3–5%/yr</td></tr>
+    <tr><td><strong>GICs</strong></td><td>Locked-in savings at a bank, fixed rate</td><td><span class="pill green">~Zero</span></td><td>~3–5% currently</td></tr>
+    <tr><td><strong>REITs</strong></td><td>Buy fractional real estate via shares</td><td><span class="pill blue">Med</span></td><td>~6–8%/yr + rent dividends</td></tr>
+  </table>
+  <p style="font-size:0.83rem; color:var(--text-mute);">*Long-run averages. In any given year a "stock" return could be +30% or –40%. The averages only show up over decades.</p>
+</div>
+
+<div class="step">
+  <span class="step-num">STEP 2</span>
+  <h3>Stocks vs ETFs — The Most Important Distinction for You</h3>
+
+  <p>An <strong>ETF (Exchange-Traded Fund)</strong> is a single ticker that holds dozens-to-thousands of stocks inside it. You buy it like a stock; you get diversification automatically.</p>
+
+  <p>Example: <code>VFV</code> (Vanguard S&P 500 Index ETF for Canadians) holds the 500 largest US companies. One purchase = exposure to Apple, Microsoft, Coca-Cola, Pfizer, etc. all at once.</p>
+
+  <div class="grid cols-2">
+    <div class="card">
+      <h3>🎯 Single Stock</h3>
+      <ul>
+        <li>You pick one company</li>
+        <li>If it doubles, you double. If it goes to zero, you lose everything.</li>
+        <li>Requires research, attention, conviction</li>
+        <li>Fun but stressful</li>
+      </ul>
+      <p class="pill red">Concentrated risk</p>
+    </div>
+    <div class="card">
+      <h3>🧺 ETF</h3>
+      <ul>
+        <li>You own hundreds of companies in one trade</li>
+        <li>One company going to zero barely dents you</li>
+        <li>Set-and-forget compatible</li>
+        <li>MER (annual fee) — typically 0.05–0.30% for index ETFs</li>
+      </ul>
+      <p class="pill green">Diversified by default</p>
+    </div>
+  </div>
+
+  <div class="callout maple">
+    <span class="callout-label">🍁 Canada-relevant ETFs you'll meet</span>
+    <strong>VEQT, XEQT</strong> — 100% global stocks, "all-in-one" portfolios.<br>
+    <strong>VFV, XUS</strong> — S&P 500 (US large-cap).<br>
+    <strong>VCN, XIC</strong> — Canadian stock market.<br>
+    <strong>ZAG, VAB</strong> — Canadian bond market.<br>
+    We'll cover these properly in Module 3.
+  </div>
+</div>
+
+<div class="step">
+  <span class="step-num">STEP 3</span>
+  <h3>Bonds — The Boring Best Friend</h3>
+  <p>A bond is an IOU. You lend $1,000 to the Canadian government for 5 years; they pay you, say, 3.5% interest each year and return your $1,000 at the end.</p>
+  <p>Bonds are <strong>boring on purpose</strong>. They smooth your portfolio when stocks crash. In 2008, Canadian stocks dropped 33%. Government bonds <em>gained</em> 6%. That counter-movement is what bonds are for — not for big returns, but for keeping you sane (and your money intact) when the stock market is having a bad week/month/year.</p>
+
+  <p style="color:var(--text-dim); font-size:0.9rem;">For a 25-year-old with a 40-year horizon, bonds usually make up a small slice (we'll set it via slider in Module 3). For a 60-year-old, they're a big slice.</p>
+</div>
+
+<div class="step">
+  <span class="step-num">STEP 4</span>
+  <h3>Cap Sizes — Small / Mid / Large</h3>
+  <p>Stocks are also classified by <strong>market capitalization</strong> (how much the whole company is worth = share price × number of shares).</p>
+
+  <table>
+    <tr><th>Cap</th><th>Roughly worth</th><th>Behavior</th></tr>
+    <tr><td><strong>Large-cap</strong></td><td>$10B+</td><td>Stable, slower growth (RBC, Apple, Enbridge)</td></tr>
+    <tr><td><strong>Mid-cap</strong></td><td>$2B–$10B</td><td>Sweet spot — growth + some stability</td></tr>
+    <tr><td><strong>Small-cap</strong></td><td>$250M–$2B</td><td>High volatility, high growth potential, also higher failure rate</td></tr>
+    <tr><td><strong>Micro/Penny</strong></td><td>&lt; $250M</td><td>Speculative. Often illiquid. (e.g. ASTI sits here)</td></tr>
+  </table>
+
+  <div class="callout warn">
+    <span class="callout-label">⚠️ Reality check</span>
+    Penny stocks (sub-$5/share, micro-cap) feel cheap and exciting. They're not "cheap" — they're priced low because the company is small and risky. The lottery-ticket vibe is real and most lottery tickets lose. If you trade these (your "active bucket"), keep position sizes tiny — we'll do the math in the Position Sizer tool.
+  </div>
+</div>
+
+<div class="step">
+  <span class="step-num">STEP 5</span>
+  <h3>Where Each Asset Lives in a Real Portfolio</h3>
+  <p>Sneak peek of what we'll build in Module 3 — a typical 25-year-old retirement portfolio looks like:</p>
+  <ul>
+    <li><strong>~85–95% equity ETFs</strong> (split between Canadian, US, international)</li>
+    <li><strong>0–10% bonds</strong> (some skip entirely at 25; perfectly defensible)</li>
+    <li><strong>0–10% individual stocks / "play money"</strong> (your active bucket)</li>
+    <li><strong>~3–6 months expenses in HISA/cash</strong> (emergency fund — not investing, but adjacent)</li>
+  </ul>
+</div>
+
+<h2>🧠 Quick Check</h2>
+<div class="quiz" data-quiz>
+  <div class="quiz-q">You buy <code>XEQT</code> for $1,000. What did you actually buy?</div>
+  <div class="quiz-options">
+    <div class="quiz-option" data-correct="false">A loan to the company XEQT</div>
+    <div class="quiz-option" data-correct="true">A tiny share of ~9,000 stocks across the world, all in one trade</div>
+    <div class="quiz-option" data-correct="false">A guarantee from the bank for 4% interest</div>
+    <div class="quiz-option" data-correct="false">A penny stock with high upside</div>
+  </div>
+  <div class="quiz-feedback"></div>
+</div>
+
+<div class="notes-widget" data-notes-key="m1-l2">
+  <h4>📝 Your Notes</h4>
+  <textarea placeholder="Which asset classes are you curious about? Which sound risky?"></textarea>
+  <div class="saved-indicator">Not saved yet</div>
+</div>
+
+<button data-mark-complete onclick="markLessonComplete('m1-l2')" style="margin-top:18px;">✓ Mark Lesson Complete</button>
+
+<div class="lesson-foot">
+  <a href="lesson-01-what-is-a-stock.html" class="prev">
+    <div class="label">← Previous</div>
+    <div>What a Stock Actually Is</div>
+  </a>
+  <a href="lesson-03-risk-return.html" class="next">
+    <div class="label">Next lesson →</div>
+    <div>Risk & Return — the Iron Law</div>
+  </a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+<script src="../assets/notes.js"></script>
+<script>
+document.querySelectorAll('[data-quiz]').forEach(q => {
+  const fb = q.querySelector('.quiz-feedback');
+  q.querySelectorAll('.quiz-option').forEach(opt => {
+    opt.addEventListener('click', () => {
+      const correct = opt.getAttribute('data-correct') === 'true';
+      q.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('correct','wrong'));
+      opt.classList.add(correct ? 'correct' : 'wrong');
+      fb.style.color = correct ? 'var(--accent)' : 'var(--danger)';
+      fb.textContent = correct ? '✓ Exactly. XEQT is an all-in-one global equity ETF with thousands of holdings.' : '✗ Try again.';
+    });
+  });
+});
+</script>
+</body>
+</html>

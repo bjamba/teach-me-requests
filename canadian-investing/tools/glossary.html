@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glossary</title>
+<link rel="stylesheet" href="../assets/styles.css">
+<style>
+  .glossary-search {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 1rem;
+    margin: 16px 0 24px;
+  }
+  .term-block {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin: 10px 0;
+  }
+  .term-name {
+    color: var(--accent-2);
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin-bottom: 6px;
+  }
+  .term-def { color: var(--text); }
+  .term-tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: var(--bg-elev);
+    color: var(--text-mute);
+    margin-left: 8px;
+    text-transform: uppercase;
+  }
+  .alpha-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 12px;
+    position: sticky;
+    top: 0;
+    background: var(--bg);
+    z-index: 5;
+  }
+  .alpha-nav a {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    color: var(--text-dim);
+  }
+  .alpha-nav a:hover { background: var(--bg-elev); color: var(--accent-2); text-decoration: none; }
+</style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <a href="../dashboard.html">🏠 Dashboard</a>
+  <span class="nav-sep">›</span>
+  <span class="nav-current">Glossary</span>
+</nav>
+
+<h1>📖 Glossary</h1>
+<p>Plain-English definitions, alphabetical. Search to jump to a term.</p>
+
+<input type="text" class="glossary-search" id="search" placeholder="🔍 Search terms…">
+
+<div class="alpha-nav" id="alpha-nav"></div>
+
+<div id="glossary"></div>
+
+<div class="lesson-foot">
+  <a href="flashcards.html" class="prev">
+    <div class="label">← Tool</div>
+    <div>Flashcards</div>
+  </a>
+  <a href="../dashboard.html" class="next">
+    <div class="label">→ Back to</div>
+    <div>Dashboard</div>
+  </a>
+</div>
+
+<script>
+const TERMS = [
+  ["Asset Allocation", "How your portfolio is split across stocks, bonds, cash, and other classes. The single most important driver of long-term returns.", "core"],
+  ["Asset Location", "Placing different investment types in the optimal account (e.g., US dividend ETFs in RRSP, Canadian dividends in TFSA) to minimize tax leakage.", "tax"],
+  ["Beta", "Measure of how much a stock moves vs the overall market. Beta 1.0 = same as market; 1.5 = 50% more volatile.", "metric"],
+  ["Bond", "A loan you make to a government or corporation. They pay you fixed interest and return your principal at maturity.", "asset"],
+  ["Bull / Bear Market", "Bull = sustained rising market (often 20%+ from low). Bear = sustained falling market (often 20%+ from high).", "market"],
+  ["Capital Gain", "Profit from selling an investment for more than you paid. Only 50% taxable in non-registered accounts; 0% in TFSA.", "tax"],
+  ["Capital Loss", "Loss from selling an investment for less than you paid. Can offset capital gains in non-registered accounts; not in TFSA.", "tax"],
+  ["Compound Growth", "Earning returns on previous returns. Why starting at 25 vs 35 makes a $1M+ difference at retirement.", "core"],
+  ["DCA (Dollar-Cost Averaging)", "Investing a fixed amount on a fixed schedule. Removes timing from the equation and turns volatility into a feature.", "strategy"],
+  ["Dividend", "A periodic cash payment from a company to its shareholders. Usually quarterly. Yield = annual dividend ÷ stock price.", "asset"],
+  ["Diversification", "Holding many uncorrelated investments to reduce risk. The 'only free lunch' in finance.", "core"],
+  ["EPS (Earnings Per Share)", "Net company profit ÷ number of shares. Growing EPS = company making more money per share owned.", "metric"],
+  ["ETF (Exchange-Traded Fund)", "A basket of stocks/bonds traded as a single ticker. Provides instant diversification at low cost.", "asset"],
+  ["FHSA", "First Home Savings Account. Hybrid of RRSP (tax-deductible contributions) and TFSA (tax-free withdrawal for first home). $8k/yr, $40k lifetime.", "ca"],
+  ["Foreign Withholding Tax", "Tax that foreign countries (especially the US) automatically deduct from dividends paid to Canadians. RRSP exempts US WHT via tax treaty; TFSA does not.", "tax"],
+  ["GIC (Guaranteed Investment Certificate)", "Bank-issued savings that lock your money for a fixed term at a fixed rate. Very safe, low return.", "asset"],
+  ["Hedged / Unhedged ETF", "Hedged ETFs strip out CAD/USD currency swings. Unhedged let currency moves affect returns. Long-term: unhedged usually wins.", "asset"],
+  ["HISA (High-Interest Savings Account)", "Savings account paying competitive interest. Used for emergency funds and short-term cash. Wealthsimple Cash, EQ Bank, etc.", "ca"],
+  ["Index Fund", "A fund that mechanically tracks a market index instead of trying to beat it. Cheap; outperforms most active managers over time.", "asset"],
+  ["Inflation", "General rise in prices over time (~2–3%/yr typical). Erodes the purchasing power of cash. Why holding cash long-term loses value.", "macro"],
+  ["Liquidity", "How easily you can sell an investment without affecting its price. Large-cap stocks: very liquid. Penny stocks, real estate: less so.", "metric"],
+  ["Long-term Capital Gain", "In Canada there's no special 'long-term' rate, but selling after holding more than a year (intuitively) is more tax-efficient via avoiding frequent realizations.", "tax"],
+  ["Loss Aversion", "Behavioral bias: losing $100 feels ~2x worse than winning $100. Drives panic-selling at market bottoms.", "behavior"],
+  ["Market Cap", "Share price × total shares = company's total market value. Large >$10B, mid $2–10B, small $250M–$2B, micro <$250M.", "metric"],
+  ["MER (Management Expense Ratio)", "% the fund deducts annually from your returns. Index ETFs: 0.05–0.25%. Mutual funds: 1.5–2.5%. Always subtract from quoted returns.", "metric"],
+  ["Mutual Fund", "Pooled investment fund managed actively. Older format than ETFs, generally higher fees. Most underperform their benchmark.", "asset"],
+  ["Non-Registered Account", "Regular taxable brokerage account. Used after sheltered space (TFSA, RRSP, FHSA) is full.", "ca"],
+  ["P/B Ratio", "Price-to-Book = stock price ÷ book value per share. Low = 'cheap' but verify; high = premium for growth.", "metric"],
+  ["P/E Ratio", "Price-to-Earnings = stock price ÷ earnings per share. <10 cheap, 10–20 normal, 20–35 premium, 35+ pricey bet.", "metric"],
+  ["Position Sizing", "How much you put into a single trade. Pro rule: never risk more than 1–2% of total portfolio on any single position.", "strategy"],
+  ["REIT (Real Estate Investment Trust)", "Stock-like security that owns and rents real estate. Pays high distributions; gives real estate exposure without owning property.", "asset"],
+  ["Rebalancing", "Periodically restoring target allocation by trimming winners and topping laggards. Annually or when drift >5%.", "strategy"],
+  ["Recency Bias", "Behavioral bias: assuming recent trends continue forever. Causes buying after rallies, selling after drops.", "behavior"],
+  ["Risk", "Two faces: volatility (price swings) and permanent loss (going to zero). Diversification mostly addresses the second.", "core"],
+  ["RRSP", "Registered Retirement Savings Plan. Contributions tax-deductible; withdrawals taxed as income. Room = 18% of prior year's earned income, up to a cap.", "ca"],
+  ["S&P 500", "Index of the 500 largest US public companies. Often called 'the US market'. Tracked by ETFs like VFV, XUS.", "market"],
+  ["Sector", "Industry grouping (tech, financials, energy, healthcare, etc.). Diversifying across sectors reduces concentration risk.", "core"],
+  ["Stop-Loss", "Pre-set price below your entry where you'll automatically sell to cap losses. Common: 15–25% below entry.", "strategy"],
+  ["Sunk Cost Fallacy", "Holding a losing investment because you've already lost money. The right test: 'Would I buy this today?'", "behavior"],
+  ["Superficial Loss Rule", "If you re-buy the same security within 30 days of selling at a loss, the loss can't be claimed. Use a similar (not identical) ETF for the gap.", "tax"],
+  ["TFSA", "Tax-Free Savings Account. Wrapper that shelters all investment growth, dividends, and withdrawals from CRA. ~$7,000/yr room (2026).", "ca"],
+  ["TSX (Toronto Stock Exchange)", "Canada's main stock exchange. Trades Canadian stocks like RBC, Shopify, Enbridge.", "ca"],
+  ["Volatility", "How much price swings around its average. Measured as standard deviation of returns. ≠ permanent loss.", "metric"],
+  ["Yield (Dividend)", "Annual dividend per share ÷ stock price, as %. 1–3% modest, 3–5% solid, 8%+ usually a yield trap.", "metric"],
+  ["Yield Trap", "When a stock's yield is high only because the price has crashed and a dividend cut is coming. High yield = warning, not bargain.", "behavior"]
+];
+
+TERMS.sort((a, b) => a[0].localeCompare(b[0]));
+
+const tagColors = {
+  core: '#4ade80',
+  ca: '#e74c3c',
+  tax: '#fbbf24',
+  metric: '#60a5fa',
+  asset: '#a78bfa',
+  strategy: '#fb923c',
+  behavior: '#f87171',
+  market: '#67e8f9',
+  macro: '#94a3b8'
+};
+
+const container = document.getElementById('glossary');
+const seenLetters = new Set();
+
+TERMS.forEach(([name, def, tag]) => {
+  const letter = name[0].toUpperCase();
+  if (!seenLetters.has(letter)) {
+    seenLetters.add(letter);
+    const h = document.createElement('h2');
+    h.id = 'letter-' + letter;
+    h.textContent = letter;
+    container.appendChild(h);
+  }
+  const block = document.createElement('div');
+  block.className = 'term-block';
+  block.dataset.search = (name + ' ' + def).toLowerCase();
+  block.innerHTML = `<div class="term-name">${name}<span class="term-tag" style="color: ${tagColors[tag] || '#9aa8b8'}">${tag}</span></div><div class="term-def">${def}</div>`;
+  container.appendChild(block);
+});
+
+// Build alpha nav
+const nav = document.getElementById('alpha-nav');
+[...seenLetters].sort().forEach(l => {
+  const a = document.createElement('a');
+  a.href = '#letter-' + l;
+  a.textContent = l;
+  nav.appendChild(a);
+});
+
+// Search
+document.getElementById('search').addEventListener('input', e => {
+  const q = e.target.value.toLowerCase().trim();
+  document.querySelectorAll('.term-block').forEach(b => {
+    b.style.display = q === '' || b.dataset.search.includes(q) ? '' : 'none';
+  });
+});
+</script>
+</body>
+</html>
